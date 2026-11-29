@@ -57,3 +57,9 @@ python3 episode-01/verify.py
 ```
 
 If I were reviewing an AI-assisted audit, I’d ask to see two numbers side by side: **how many selections completed, and how many distinct records anyone actually looked at.** In this run, the first number was identical. The second was 43 versus 135.
+
+### Verification note
+
+GitHub records the [protocol commit](https://github.com/metalogiclabs/mathgraph/commit/4b47ba1c113090119ab9573cd2d84fae89a4d53d) at 01:51:16 UTC on 29 November 2026. The [hosted job](https://github.com/metalogiclabs/mathgraph/actions/runs/46213075602/job/141190904798) began the experiment step at 01:51:24 UTC. The first archived response is timestamped 01:51:25 UTC. GitHub lists that same commit as the run head. Its artifact SHA-256 matches the archived confirmation ZIP: `67f0fc65bae9b4ffa05851797f5962dd328f4df88b40ffff5a6ac4dda59f9aee`. These records establish chronology and archive integrity. Independent provider-side authentication of each response remains open.
+
+Run `python3 episode-01/verify.py --raw-only` to recompute selection counts from the trial designs and raw responses without opening either saved score file. Position eight alone accounted for 444/800 unaided selections. Positions one, two and ten received zero. Exact 95% Clopper–Pearson intervals under a binomial model are 96.3–98.6% unaided and 23.3–36.3% with the tool. They describe trial-level uncertainty under that model; repeated draws share lists and wordings. With SciPy installed, add `--intervals` to reproduce them.
